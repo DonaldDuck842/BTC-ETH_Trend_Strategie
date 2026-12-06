@@ -3,10 +3,10 @@
  "strategy": "Trendfolge-Ensemble long/short, 50/50 BTC/ETH, Vol-Targeting, 10 bps Kosten/Seite",
  "start_capital_usd": 100000.0,
  "start_date": "2026-08-30",
- "as_of": "2026-12-04",
- "n_days": 96,
- "current_equity_usd": 137269.85,
- "total_return_pct": 37.27,
+ "as_of": "2026-12-05",
+ "n_days": 97,
+ "current_equity_usd": 141539.34,
+ "total_return_pct": 41.539,
  "max_drawdown_pct": -10.633,
  "series": [
   {
@@ -488,6 +488,11 @@
    "date": "2026-12-04",
    "equity_usd": 137269.85,
    "daily_return_pct": 9.9912
+  },
+  {
+   "date": "2026-12-05",
+   "equity_usd": 141539.34,
+   "daily_return_pct": 3.1103
   }
  ]
 }
