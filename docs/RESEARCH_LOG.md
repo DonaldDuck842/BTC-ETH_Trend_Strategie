@@ -87,3 +87,39 @@ this data has been exhausted by 21 tests, and any further test would be
 mostly noise. New evidence comes only from fresh data: the paper trading
 since 2026-08-30 and the yearly revalidation (first in January 2027).
 The only exception is a test pre-registered there.
+
+## Post-freeze diagnostics (no change to the specification)
+
+### Regime diagnostic: Bollinger bands, ADX, Choppiness (2026-12)
+`scripts/regime_diagnostic.py` buckets the live strategy's net PnL by five
+textbook regime indicators measured the day before (rolling 365-day
+percentile ranks, BTC and ETH legs pooled, 2018-03 to 2026-07). Criterion
+per indicator: bottom bucket net negative, one-sided block bootstrap at
+99 % (Bonferroni for five), worse than the rest in 3 of 4 sub-periods.
+
+| Indicator | Bottom bucket ("sideways") | Ceiling of a filter | Criterion |
+|---|---|---|---|
+| Band width (20, 2) | +42.9 % p.a. equivalent | −10.4 % p.a. | no |
+| **Band expansion (5-day change of width)** | **−5.1 % p.a.** | **+1.0 % p.a.** | **yes** |
+| Distance from the middle band | +28.8 % p.a. | −5.8 % p.a. | no |
+| ADX (14) | +24.8 % p.a. | −5.2 % p.a. | no |
+| Choppiness Index (14) | +33.9 % p.a. | −6.8 % p.a. | no |
+
+Findings:
+- Quiet markets are not the weak point: with narrow bands the strategy
+  earns among its best returns (30 % of total PnL), the opposite of what
+  was expected before the run.
+- What matters is whether the bands open or close. Next-day PnL rises
+  monotonically across the five expansion buckets (−5, +7, +37, +55,
+  +79 % p.a. equivalent); the top bucket carries 45 % of total PnL.
+- As an on/off filter the effect is economically negligible: being flat
+  in the bottom bucket would add at most 1.0 pp per year before the cost
+  of stepping out and back in, and over 10 days that bucket is positive
+  again (+0.72 %). The bootstrap bound cleared zero only marginally
+  (−0.38 bps per day).
+
+Status: **open hypothesis, not adopted.** The data is in-sample and
+heavily reused; the finding is to be re-checked on fresh data at a yearly
+revalidation. Across six regime measures (including the efficiency ratio,
+#16) the strategy does not lose meaningfully in sideways phases, it
+earns less there, so filtering them out is not a large lever.
