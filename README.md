@@ -122,7 +122,7 @@ made through a few large trends, not through a high hit rate.
 | File | Purpose |
 |---|---|
 | `scripts/live_signal.py` | Daily report: target positions, sizes, orientation stops; writes the paper log and the test portfolio |
-| `build_performance.py` / `push_dashboard.py` | Daily performance series and optional push to an external dashboard |
+| `build_performance.py` / `push_dashboard.py` | Daily performance series and push to an external dashboard — currently paused; enable with the repository variable `DASHBOARD_ENABLED = true` |
 | `.github/workflows/daily-signal.yml` | Automation (00:10 UTC); commits the log to the repo |
 | `results/paper_log.csv` | **The live document** — one entry per day and coin |
 

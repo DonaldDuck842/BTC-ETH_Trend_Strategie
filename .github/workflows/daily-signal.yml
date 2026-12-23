@@ -37,9 +37,15 @@ jobs:
           name: signal-report-${{ github.run_number }}
           path: signal_report.txt
           retention-days: 30
+      # Dashboard-Versand ist PAUSIERT (kein Dashboard vorhanden). Wieder
+      # einschalten ohne Code-Aenderung: in GitHub unter Settings -> Secrets and
+      # variables -> Actions -> Variables die Variable DASHBOARD_ENABLED = true
+      # anlegen und die drei DASHBOARD_*-Secrets auf das neue Ziel setzen.
       - name: Performance-Reihe bauen
+        if: vars.DASHBOARD_ENABLED == 'true'
         run: python build_performance.py
       - name: Ans Dashboard schicken
+        if: vars.DASHBOARD_ENABLED == 'true'
         env:
           DASHBOARD_URL: ${{ secrets.DASHBOARD_URL }}
           DASHBOARD_TOKEN: ${{ secrets.DASHBOARD_TOKEN }}
